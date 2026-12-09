@@ -4,6 +4,8 @@ A movie-ticket booking system built with **Spring Boot 3, PostgreSQL, JPA and Fl
 
 The interesting part is the guarantee: **two people can never get the same seat**, even when they click at exactly the same moment. The test suite proves it against a real database.
 
+**Live demo:** [marquee-booking.vercel.app](https://marquee-booking.vercel.app)
+
 ![stack](https://img.shields.io/badge/Java-21-orange) ![stack](https://img.shields.io/badge/Spring%20Boot-3.5-6db33f) ![stack](https://img.shields.io/badge/PostgreSQL-16-336791) ![stack](https://img.shields.io/badge/tests-JUnit%205%20·%20Mockito%20·%20Testcontainers-blue)
 
 ![Marquee home page: featured movie, a 7-day date strip and showtimes with seats left](docs/ui-home.png)
