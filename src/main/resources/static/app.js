@@ -743,8 +743,8 @@ async function adminSchedule(seq, area) {
     const started = new Date(s.startsAt) <= new Date();
     return heading + `<tr>
         <td><div class="cell-movie"><span class="swatch" style="--h:${s.posterHue}"></span>${esc(s.movieTitle)}</div></td>
-        <td>${fmtTime(s.startsAt)} – ${fmtTime(new Date(new Date(s.startsAt).getTime() + s.durationMinutes * 60000))}</td>
-        <td>${esc(s.auditoriumName)}</td>
+        <td style="white-space:nowrap">${fmtTime(s.startsAt)} – ${fmtTime(new Date(new Date(s.startsAt).getTime() + s.durationMinutes * 60000))}</td>
+        <td style="white-space:nowrap">${esc(s.auditoriumName)}</td>
         <td><div class="occupancy"><span>${sold} / ${s.capacity} sold</span><span class="bar"><i style="width:${(sold / s.capacity) * 100}%"></i></span></div></td>
         <td style="text-align:right;white-space:nowrap">
           <a class="btn ghost small" href="#/showtime/${s.id}">Seats</a>
@@ -765,10 +765,8 @@ async function adminSchedule(seq, area) {
           <label class="field"><span>Hall</span>
             <select name="auditoriumId" required>${halls.map(h => `<option value="${h.id}">${esc(h.name)} · ${h.capacity} seats</option>`).join('')}</select>
           </label>
-          <div class="field-row">
-            <label class="field"><span>Starts</span><input type="datetime-local" name="startsAt" required value="${localValue(defaultStart)}"></label>
-            <label class="field"><span>Price ($)</span><input type="number" name="price" min="0" step="0.25" value="13.50" required></label>
-          </div>
+          <label class="field"><span>Starts</span><input type="datetime-local" name="startsAt" required value="${localValue(defaultStart)}"></label>
+          <label class="field"><span>Ticket price ($)</span><input type="number" name="price" min="0" step="0.25" value="13.50" required></label>
           <p class="form-error" hidden></p>
           <button class="btn primary block" type="submit" ${movies.length ? '' : 'disabled'}>Add showtime</button>
         </form>

@@ -6,6 +6,18 @@ The interesting part is the guarantee: **two people can never get the same seat*
 
 ![stack](https://img.shields.io/badge/Java-21-orange) ![stack](https://img.shields.io/badge/Spring%20Boot-3.5-6db33f) ![stack](https://img.shields.io/badge/PostgreSQL-16-336791) ![stack](https://img.shields.io/badge/tests-JUnit%205%20·%20Mockito%20·%20Testcontainers-blue)
 
+![Marquee home page: featured movie, a 7-day date strip and showtimes with seats left](docs/ui-home.png)
+
+## Screenshots
+
+| Pick your seats | 20 requests, one seat: exactly one wins |
+|---|---|
+| ![Seat map with three seats picked and the price summary](docs/ui-seats.png) | ![Admin race test: 1 request booked the seat, 19 got 409 Conflict](docs/ui-race.png) |
+| **Your tickets** | **Admin: schedule showtimes** |
+| ![My tickets page with a confirmed booking](docs/ui-tickets.png) | ![Admin schedule with the new-showtime form and next 14 days, with seats sold per showtime](docs/ui-admin.png) |
+
+<p align="center"><img src="docs/ui-mobile.png" alt="Seat map on a phone" width="300"></p>
+
 ## Run it
 
 **Windows:** double-click `run.cmd`, or run `.\run.ps1` in PowerShell. You need [Docker Desktop](https://www.docker.com/products/docker-desktop/).
@@ -35,7 +47,9 @@ On first start, the app seeds six movies and fills the next 7 days with showtime
 | Signed-in user | Reserve 1–10 seats at once (all or nothing), see upcoming and past tickets, cancel before the show starts |
 | Admin | Add, edit and delete movies; schedule showtimes (overlaps refused); see and cancel any booking; run the **race test** |
 
-The **race test** (Admin → Race test) fires 2–40 simultaneous `POST /api/bookings` requests for one seat from your browser. You watch one come back `201` and the rest `409`.
+The **race test** (Admin → Race test) fires 2–40 simultaneous `POST /api/bookings` requests for one seat from your browser. You watch one come back `201` and the rest `409`:
+
+![Race test result: request #4 got 201 Booked, the other 19 got 409 Taken](docs/ui-race.png)
 
 ## How double booking is prevented
 
