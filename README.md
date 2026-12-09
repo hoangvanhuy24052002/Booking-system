@@ -153,6 +153,11 @@ src/main/resources/
   static/                     the web app (plain HTML/CSS/JS, no build step)
 ```
 
+## Web Test Admin
+
+ADMIN_LOGIN:    admin@marquee.local
+ADMIN_PASSWORD:  123456789
+
 ## Author
 
 **Hoang Van Huy (Harry)**, Java developer
