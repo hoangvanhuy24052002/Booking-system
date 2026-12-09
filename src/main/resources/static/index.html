@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Marquee · Cinema tickets</title>
+  <meta name="description" content="Pick a showtime, choose your seats, done.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#/" aria-label="Marquee home">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M14 46V20l9 13 9-13 9 13 9-13v26"/></svg>
+        <span>Marquee</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#/" data-nav="movies">Now showing</a>
+        <a href="#/tickets" data-nav="tickets">My tickets</a>
+        <a href="#/admin" data-nav="admin" hidden>Admin</a>
+      </nav>
+      <div class="account" id="account"></div>
+    </div>
+  </header>
+
+  <main id="view" class="view" tabindex="-1"></main>
+
+  <footer class="footer">
+    <span>Marquee · built by <a href="https://github.com/hoangvanhuy24052002" target="_blank" rel="noopener">Hoang Van Huy</a></span>
+    <a href="/swagger-ui.html" target="_blank" rel="noopener">API docs</a>
+  </footer>
+
+  <!-- Sign in / create account -->
+  <dialog id="auth-dialog" class="modal auth-modal">
+    <form method="dialog" class="modal-close-form"><button class="icon-btn" aria-label="Close">✕</button></form>
+    <div class="auth-head">
+      <svg viewBox="0 0 64 64" aria-hidden="true" class="auth-logo"><path d="M14 46V20l9 13 9-13 9 13 9-13v26"/></svg>
+      <h2 id="auth-title">Welcome back</h2>
+      <p id="auth-sub" class="muted">Sign in to reserve your seats.</p>
+    </div>
+    <div class="segmented" role="tablist">
+      <button type="button" role="tab" data-mode="signin" class="active">Sign in</button>
+      <button type="button" role="tab" data-mode="register">Create account</button>
+    </div>
+    <form id="auth-form" class="form" novalidate>
+      <label class="field" data-only="register" hidden>
+        <span>Your name</span>
+        <input name="fullName" autocomplete="name" maxlength="100" placeholder="Alex Rivera">
+      </label>
+      <label class="field">
+        <span>Email</span>
+        <input name="email" type="email" autocomplete="email" required placeholder="you@example.com">
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input name="password" type="password" autocomplete="current-password" required minlength="8" placeholder="At least 8 characters">
+      </label>
+      <p class="form-error" id="auth-error" role="alert" hidden></p>
+      <button class="btn primary block" type="submit" id="auth-submit">Sign in</button>
+    </form>
+  </dialog>
+
+  <!-- Are you sure? -->
+  <dialog id="confirm-dialog" class="modal confirm-modal">
+    <h2 id="confirm-title">Are you sure?</h2>
+    <p id="confirm-text" class="muted"></p>
+    <div class="modal-actions">
+      <button class="btn ghost" id="confirm-no" type="button">Keep it</button>
+      <button class="btn danger" id="confirm-yes" type="button">Yes, cancel</button>
+    </div>
+  </dialog>
+
+  <!-- Booking confirmed -->
+  <dialog id="success-dialog" class="modal success-modal">
+    <div id="success-body"></div>
+  </dialog>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
