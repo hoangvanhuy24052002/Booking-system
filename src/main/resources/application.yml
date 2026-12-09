@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: booking-system
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://${PGHOST_UNPOOLED:${PGHOST:localhost}}:${PGPORT:5433}/${PGDATABASE:booking}}
+    username: ${DB_USERNAME:${PGUSER:booking}}
+    password: ${DB_PASSWORD:${PGPASSWORD:booking}}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate   # Flyway owns the schema; Hibernate only checks it
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: ${PORT:8080}
+
+app:
+  jwt:
+    # Base64-encoded key of at least 32 bytes. Generate one with: openssl rand -base64 32
+    secret: ${JWT_SECRET}
+    expiration: ${JWT_EXPIRATION:PT2H}
+  admin:
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
+  demo-data:
+    # Seeds movies and keeps the next 7 days filled with showtimes, some seats already taken
+    enabled: ${DEMO_DATA:true}
+    timezone: ${DEMO_TIMEZONE:UTC}

@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: booking-db
+    environment:
+      POSTGRES_DB: booking
+      POSTGRES_USER: booking
+      POSTGRES_PASSWORD: booking
+    ports:
+      - "5433:5432"   # 5433 on your PC, so it can run next to another local PostgreSQL
+    volumes:
+      - bookingdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U booking -d booking"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Only the database starts by default. Start everything with .\run.ps1 (Windows) or:
+  #   JWT_SECRET=$(openssl rand -base64 32) docker compose --profile app up --build
+  app:
+    build: .
+    container_name: booking-app
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DB_URL: jdbc:postgresql://db:5432/booking
+      DB_USERNAME: booking
+      DB_PASSWORD: booking
+      JWT_SECRET: ${JWT_SECRET}
+      ADMIN_EMAIL: ${ADMIN_EMAIL:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
+      DEMO_TIMEZONE: ${DEMO_TIMEZONE:-UTC}
+    ports:
+      - "8081:8080"
+    profiles: ["app"]
+
+volumes:
+  bookingdata:
