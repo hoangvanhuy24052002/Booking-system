@@ -37,6 +37,8 @@ JWT_SECRET=$(openssl rand -base64 32) ADMIN_EMAIL=admin@marquee.local ADMIN_PASS
   docker compose --profile app up --build
 ```
 
+To put it online (Vercel + Neon, Render or any container host), see [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md).
+
 On first start, the app seeds six movies and fills the next 7 days with showtimes in three halls. Some seats are already sold, so the maps look realistic. Set `DEMO_DATA=false` to start empty.
 
 ## Features

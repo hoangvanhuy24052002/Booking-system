@@ -2,11 +2,15 @@ spring:
   application:
     name: booking-system
   datasource:
-    url: ${DB_URL:jdbc:postgresql://${PGHOST_UNPOOLED:${PGHOST:localhost}}:${PGPORT:5433}/${PGDATABASE:booking}}
+    # DB_* variables win. Otherwise the standard PG* variables are used, which the Vercel + Neon integration
+    # sets (the unpooled host suits JDBC and Flyway; no port given means PostgreSQL's 5432).
+    # With nothing set, it's the local Docker database on port 5433.
+    url: ${DB_URL:jdbc:postgresql://${PGHOST_UNPOOLED:${PGHOST:localhost:5433}}/${PGDATABASE:booking}}
     username: ${DB_USERNAME:${PGUSER:booking}}
     password: ${DB_PASSWORD:${PGPASSWORD:booking}}
     hikari:
-      maximum-pool-size: ${DB_POOL_SIZE:10}
+      # Serverless hosts can start several copies of the app; keep each one's connection count small
+      maximum-pool-size: ${DB_POOL_SIZE:5}
   jpa:
     open-in-view: false
     hibernate:
